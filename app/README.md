@@ -2,17 +2,23 @@
 
 An original web app for watching live HLS streams from playlists you add.
 
-- **Home**: last-watched channel with a live preview, bands (groups), favourites and recents
-- **Guide**: every channel by number, filterable by region and band
+- **Home**: continue watching, a category grid, favourites, all channels and countries
+- **Guide**: channels as a grid or list, filterable by country and category
+- **Countries**: every country in your playlists (two-letter codes show a flag and full name)
+- **Notifications**: announcements from `public/notices.json`, with an unread badge on the bell
 - **Search**: by name, band, region or channel number (press `/` anywhere)
 - **Playlists**: add M3U playlists by address, file or pasted text; refresh or remove them
 - **Player**: hls.js playback, quality choice, channel list, favourites, mini player (picture-in-picture)
+- **Update prompt**: each build writes `version.json`; open copies offer to reload when a newer build is deployed (bump `version` in package.json)
 - **Installable**: a web app manifest and icons let phones and desktops install it like an app
 
 Player keys: `↑`/`↓` change channel, type a number to tune to it, `L` channel list,
 `M` mute (remembered), `P` mini player, `F` full screen, `Space` pause, `Esc` back.
 
 Everything (playlists, favourites, recents) is stored in the browser's localStorage.
+
+On phones the app uses a top bar (search, notifications) and bottom tabs. Held upright, the
+player shows the picture on top and the channel list underneath.
 
 ## Run it
 

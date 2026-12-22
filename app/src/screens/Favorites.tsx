@@ -1,4 +1,4 @@
-import { ChannelList } from '../components/ChannelList'
+import { ChannelGrid } from '../components/ChannelGrid'
 import { useChannels, useStore } from '../lib/store'
 
 export function Favorites() {
@@ -12,7 +12,7 @@ export function Favorites() {
         <p className="eyebrow">Favourites</p>
         <h1>Your channels</h1>
       </header>
-      <ChannelList channels={list} empty="Tap ☆ next to a channel to keep it here." />
+      <ChannelGrid channels={list} empty="Tap ☆ in the player, or in the guide’s list view, to keep a channel here." />
     </div>
   )
 }

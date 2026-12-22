@@ -5,6 +5,8 @@ export type Route =
   | { name: 'guide'; group?: string; country?: string }
   | { name: 'search'; q: string }
   | { name: 'favorites' }
+  | { name: 'countries' }
+  | { name: 'notices' }
   | { name: 'sources' }
   | { name: 'watch'; id: string }
 
@@ -16,6 +18,8 @@ export function parse(hash: string): Route {
     case 'guide': return { name: 'guide', group: params.get('group') ?? undefined, country: params.get('country') ?? undefined }
     case 'search': return { name: 'search', q: params.get('q') ?? '' }
     case 'favorites': return { name: 'favorites' }
+    case 'countries': return { name: 'countries' }
+    case 'notices': return { name: 'notices' }
     case 'sources': return { name: 'sources' }
     case 'watch': return { name: 'watch', id: decodeURIComponent(parts.slice(1).join('/')) }
     default: return { name: 'home' }
@@ -34,6 +38,8 @@ export function href(r: Route): string {
     }
     case 'search': return r.q ? `#/search?q=${encodeURIComponent(r.q)}` : '#/search'
     case 'favorites': return '#/favorites'
+    case 'countries': return '#/countries'
+    case 'notices': return '#/notices'
     case 'sources': return '#/sources'
     case 'watch': return `#/watch/${encodeURIComponent(r.id)}`
   }

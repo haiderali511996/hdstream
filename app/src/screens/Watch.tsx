@@ -16,6 +16,8 @@ export function Watch({ id }: { id: string }) {
   const channel = channels[index]
 
   const stage = useRef<HTMLDivElement>(null)
+  const box = useRef<HTMLDivElement>(null)
+  const currentRow = useRef<HTMLAnchorElement>(null)
   const video = useRef<HTMLVideoElement>(null)
   const { state, error, levels, level, setLevel, retry } = useHls(video, channel?.url)
 
@@ -29,6 +31,10 @@ export function Watch({ id }: { id: string }) {
   useEffect(() => {
     if (channel) actions.markWatched(channel.id)
   }, [channel])
+
+  useEffect(() => {
+    currentRow.current?.scrollIntoView({ block: 'nearest' })
+  }, [id, dial])
 
   const wake = useCallback(() => {
     setChrome(true)
@@ -63,7 +69,7 @@ export function Watch({ id }: { id: string }) {
 
   const fullscreen = useCallback(() => {
     if (document.fullscreenElement) document.exitFullscreen()
-    else stage.current?.requestFullscreen?.()
+    else box.current?.requestFullscreen?.()
   }, [])
 
   const toggleMute = useCallback(() => {
@@ -142,6 +148,7 @@ export function Watch({ id }: { id: string }) {
 
   return (
     <div ref={stage} className={`stage ${chrome || dial ? 'awake' : 'asleep'} ${dial ? 'drawer-open' : ''}`} onMouseMove={wake} onTouchStart={wake}>
+      <div ref={box} className="screenbox">
       <video
         ref={video}
         className="stage-video"
@@ -181,12 +188,12 @@ export function Watch({ id }: { id: string }) {
       </header>
 
       <footer className="osd-bar">
-        <div className="osd-group">
+        <div className="osd-group wide-only">
           <button onClick={() => step(-1)} aria-label="Previous channel" title="Previous (↑)">▲</button>
           <button onClick={() => step(1)} aria-label="Next channel" title="Next (↓)">▼</button>
         </div>
         <div className="osd-group">
-          <button className={fav ? 'on' : ''} onClick={() => actions.toggleFavorite(channel.id)} aria-pressed={fav} title="Favourite">
+          <button className={`wide-only ${fav ? 'on' : ''}`} onClick={() => actions.toggleFavorite(channel.id)} aria-pressed={fav} title="Favourite">
             {fav ? '★' : '☆'}
           </button>
           {levels.length > 1 && (
@@ -196,23 +203,34 @@ export function Watch({ id }: { id: string }) {
             </select>
           )}
           <button onClick={toggleMute} title="Mute (M)">{muted ? 'Sound off' : 'Sound on'}</button>
-          <button className={dial ? 'on' : ''} onClick={() => setDial((d) => !d)} title="Channel list (L)">List</button>
+          <button className={`wide-only ${dial ? 'on' : ''}`} onClick={() => setDial((d) => !d)} title="Channel list (L)">List</button>
           {canPip && (
             <button className={pip ? 'on' : ''} onClick={togglePip} title="Picture in picture (P)">Mini player</button>
           )}
           <button onClick={fullscreen} title="Full screen (F)">Full screen</button>
         </div>
       </footer>
+      </div>
 
-      <aside className={`dial-drawer ${dial ? 'open' : ''}`} aria-hidden={!dial}>
+      <aside className={`dial-drawer ${dial ? 'open' : ''}`}>
+        <div className="now">
+          <span className="osd-no">{pad(channel.number)}</span>
+          <div className="now-text">
+            <div className="osd-name">{channel.name}</div>
+            <div className="osd-meta">{[channel.group, channel.country].filter(Boolean).join(' · ')}</div>
+          </div>
+          <button className={`star ${fav ? 'on' : ''}`} onClick={() => actions.toggleFavorite(channel.id)} aria-pressed={fav} aria-label="Favourite">
+            {fav ? '★' : '☆'}
+          </button>
+        </div>
         <p className="eyebrow">Channels</p>
         <ol>
           {channels.map((c) => (
             <li key={c.id}>
               <a
                 href={href({ name: 'watch', id: c.id })}
+                ref={c.id === channel.id ? currentRow : undefined}
                 className={c.id === channel.id ? 'current' : ''}
-                tabIndex={dial ? 0 : -1}
                 onClick={(e) => { e.preventDefault(); go({ name: 'watch', id: c.id }, true) }}
               >
                 <span className="row-no">{pad(c.number)}</span>
