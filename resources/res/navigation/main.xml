@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/main"
+    app:startDestination="@+id/playlistFragment">
+    <fragment
+        android:name="com.android.core.a.ui.playlist.PlaylistFragment"
+        android:id="@+id/playlistFragment">
+        <action
+            android:id="@+id/action_playlistFragment_to_playlistAddFragment"
+            app:destination="@+id/playlistAddFragment"/>
+        <action
+            android:id="@+id/action_playlistFragment_to_playlistIChannelsFragment"
+            app:destination="@+id/playlistIChannelsFragment"/>
+    </fragment>
+    <dialog
+        android:name="com.android.core.a.ui.playlist.PlaylistAddFragment"
+        android:id="@+id/playlistAddFragment">
+        <argument
+            android:name="data"
+            android:defaultValue="@null"
+            app:argType="com.android.core.data.local.entity.Playlist"
+            app:nullable="true"/>
+    </dialog>
+    <fragment
+        android:name="com.android.core.a.ui.playlist.PlaylistIChannelsFragment"
+        android:id="@+id/playlistIChannelsFragment">
+        <argument
+            android:name="data"
+            app:argType="com.android.core.data.local.entity.Playlist"/>
+    </fragment>
+</navigation>

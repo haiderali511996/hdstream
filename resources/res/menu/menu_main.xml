@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:icon="@drawable/ic_search"
+        android:id="@+id/search"
+        android:title="@string/search"
+        app:showAsAction="always"/>
+    <item
+        android:icon="@drawable/round_notifications"
+        android:id="@+id/notification"
+        android:visible="false"
+        android:title="@string/notifications"
+        app:showAsAction="always"/>
+    <item
+        android:icon="@drawable/ic_refresh"
+        android:id="@+id/refresh"
+        android:visible="false"
+        android:title="@string/refresh"
+        app:showAsAction="never"/>
+    <item
+        android:icon="@drawable/ic_exit"
+        android:id="@+id/exit"
+        android:title="@string/exit"
+        app:showAsAction="never"/>
+</menu>

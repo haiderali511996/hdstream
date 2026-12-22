@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.preference.PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <androidx.preference.PreferenceCategory android:title="@string/preferences_category_general">
+        <androidx.preference.ListPreference
+            android:entries="@array/theme"
+            android:title="Theme"
+            android:key="@string/key_theme"
+            android:defaultValue="1"
+            android:entryValues="@array/theme_id"
+            app:icon="@drawable/ic_palette"
+            app:useSimpleSummaryProvider="true"/>
+        <androidx.preference.SwitchPreferenceCompat
+            android:title="Remove Ads (Restart required)"
+            android:key="key_lsdk"
+            android:defaultValue="false"
+            app:icon="@drawable/ic_adblock"
+            app:isPreferenceVisible="false"/>
+    </androidx.preference.PreferenceCategory>
+    <androidx.preference.PreferenceCategory android:title="@string/preferences_category_hd">
+        <androidx.preference.SwitchPreferenceCompat
+            android:title="Floating Style"
+            android:key="@string/key_floating"
+            android:defaultValue="true"/>
+        <androidx.preference.ListPreference
+            android:entries="@array/max_floating"
+            android:title="Multi Floating"
+            android:key="@string/key_max_floating"
+            android:defaultValue="1"
+            android:entryValues="@array/max_floating_id"
+            app:useSimpleSummaryProvider="true"/>
+        <androidx.preference.SwitchPreferenceCompat
+            android:title="Force To Lowest Video Quality"
+            android:key="@string/key_fl"
+            android:defaultValue="false"/>
+        <androidx.preference.SwitchPreferenceCompat
+            android:title="Display Data usage"
+            android:key="@string/key_data_usage"
+            android:defaultValue="true"/>
+        <androidx.preference.SwitchPreferenceCompat
+            android:title="Display Clock"
+            android:key="@string/key_clock"
+            android:defaultValue="false"/>
+    </androidx.preference.PreferenceCategory>
+    <androidx.preference.PreferenceCategory android:title="@string/fav">
+        <androidx.preference.Preference
+            android:icon="@drawable/ic_file_upload"
+            android:title="Export To Clipboard"
+            android:key="key_fav_exp"/>
+        <androidx.preference.Preference
+            android:icon="@drawable/ic_file_download"
+            android:title="Import From Clipboard"
+            android:key="key_fav_imp"/>
+    </androidx.preference.PreferenceCategory>
+    <androidx.preference.PreferenceCategory android:title="About">
+        <androidx.preference.Preference
+            android:icon="@drawable/ic_build_circle"
+            android:title="@string/build_version"
+            android:key="key_version"
+            android:summary="v3.0"/>
+    </androidx.preference.PreferenceCategory>
+</androidx.preference.PreferenceScreen>

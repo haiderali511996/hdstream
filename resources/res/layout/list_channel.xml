@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/card_view"
+    android:tag="layout/list_channel_0"
+    android:focusable="true"
+    android:clickable="true"
+    android:layout_width="98dp"
+    android:layout_height="120dp"
+    android:checkable="true"
+    app:cardCornerRadius="@dimen/card_radius"
+    app:cardUseCompatPadding="true"
+    app:checkedIcon="@null">
+    <FrameLayout
+        android:background="@color/eventSurface"
+        android:layout_width="match_parent"
+        android:layout_height="80dp">
+        <ImageView
+            android:layout_gravity="center"
+            android:id="@+id/logo"
+            android:layout_width="70dp"
+            android:layout_height="70dp"
+            android:scaleType="fitCenter"
+            android:contentDescription="@string/description"
+            app:srcCompat="@drawable/icon"/>
+    </FrameLayout>
+    <TextView
+        android:textSize="12sp"
+        android:ellipsize="marquee"
+        android:gravity="center"
+        android:layout_gravity="bottom|center_horizontal"
+        android:id="@+id/title"
+        android:layout_width="match_parent"
+        android:layout_height="30dp"
+        android:text="@string/app_name"
+        android:singleLine="true"
+        android:shadowColor="#e0e0e0"
+        android:shadowDy="2"
+        android:shadowRadius="2"
+        android:layout_below="@+id/logo"
+        android:marqueeRepeatLimit="marquee_forever"
+        android:textAllCaps="true"
+        android:paddingStart="4dp"
+        android:paddingEnd="4dp"/>
+</com.google.android.material.card.MaterialCardView>

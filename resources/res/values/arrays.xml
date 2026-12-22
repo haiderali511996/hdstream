@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <array name="exo_playback_speeds">
+        <item>0.25x</item>
+        <item>0.5x</item>
+        <item>0.75x</item>
+        <item>@string/exo_controls_playback_speed_normal</item>
+        <item>1.25x</item>
+        <item>1.5x</item>
+        <item>2x</item>
+    </array>
+    <array name="exo_speed_multiplied_by_100">
+        <item>25</item>
+        <item>50</item>
+        <item>75</item>
+        <item>100</item>
+        <item>125</item>
+        <item>150</item>
+        <item>200</item>
+    </array>
+    <array name="max_floating">
+        <item>Disable</item>
+        <item>TWO</item>
+        <item>THREE</item>
+        <item>FOUR</item>
+        <item>FIVE (MAX)</item>
+    </array>
+    <array name="max_floating_id">
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+        <item>5</item>
+    </array>
+    <array name="player">
+        <item>Always Ask</item>
+        <item>HD Streamz Player</item>
+        <item>MX Player</item>
+        <item>X Player</item>
+    </array>
+    <array name="player_id">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </array>
+    <array name="theme">
+        <item>System Default</item>
+        <item>Light</item>
+        <item>Dark</item>
+    </array>
+    <array name="theme_id">
+        <item>-1</item>
+        <item>1</item>
+        <item>2</item>
+    </array>
+</resources>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Base.Theme.SplashScreen" parent="@android:style/Theme.DeviceDefault.DayNight">
+        <item name="android:windowLayoutInDisplayCutoutMode">1</item>
+        <item name="android:enforceStatusBarContrast">false</item>
+        <item name="android:enforceNavigationBarContrast">false</item>
+    </style>
+    <style name="Base.Theme.SplashScreen.Light" parent="@style/Base.Theme.SplashScreen">
+    </style>
+    <style name="Theme.HD.DayNight" parent="@style/AppTheme.DayNight">
+        <item name="android:forceDarkAllowed">false</item>
+        <item name="bottomSheetDialogTheme">@style/Theme.HD.DayNight.DialogStyle</item>
+        <item name="preferenceTheme">@style/Theme.HD.PreferenceOverlay</item>
+        <item name="toolbarStyle">@style/Widget.Material3.Toolbar.Surface</item>
+    </style>
+</resources>

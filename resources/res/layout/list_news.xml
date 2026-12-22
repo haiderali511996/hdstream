@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/card"
+    android:tag="layout/list_news_0"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="8dp"
+    android:layout_marginEnd="8dp"
+    style="@style/Widget.HD.CardView.Round">
+    <TextView
+        android:textSize="16sp"
+        android:ellipsize="marquee"
+        android:gravity="center"
+        android:id="@+id/itemNews"
+        android:paddingLeft="15dp"
+        android:paddingTop="8dp"
+        android:paddingRight="15dp"
+        android:paddingBottom="8dp"
+        android:visibility="visible"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:singleLine="true"
+        android:shadowColor="#e0e0e0"
+        android:shadowDy="2"
+        android:shadowRadius="2"
+        android:marqueeRepeatLimit="marquee_forever"/>
+</com.google.android.material.card.MaterialCardView>

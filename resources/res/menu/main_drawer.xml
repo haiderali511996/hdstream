@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <group android:checkableBehavior="single">
+        <item
+            android:icon="@drawable/ic_public"
+            android:id="@+id/nav_stream"
+            android:title="@string/network_stream"/>
+        <item
+            android:icon="@drawable/ic_playlist_play"
+            android:id="@+id/nav_playlist"
+            android:title="@string/playlists"/>
+        <item
+            android:icon="@drawable/ic_report_problem"
+            android:id="@+id/nav_report"
+            android:title="@string/report_channel"/>
+        <item
+            android:icon="@drawable/ic_copyright_black"
+            android:id="@+id/nav_copyright"
+            android:title="@string/copyright"/>
+        <item
+            android:icon="@drawable/ic_settings"
+            android:id="@+id/nav_setting"
+            android:title="@string/settings"/>
+    </group>
+    <item android:title="@string/communicate">
+        <menu>
+            <item
+                android:icon="@drawable/ic_live_help_black"
+                android:id="@+id/nav_chat"
+                android:title="@string/live_chat"/>
+            <item
+                android:icon="@drawable/telegram"
+                android:id="@+id/nav_tele"
+                android:title="@string/telegram"/>
+            <item
+                android:icon="@drawable/ic_messenger"
+                android:id="@+id/nav_messenger"
+                android:title="@string/support"/>
+            <item
+                android:icon="@drawable/ic_share_black_24dp"
+                android:id="@+id/nav_share"
+                android:title="@string/share_app"/>
+            <item
+                android:icon="@drawable/facebook"
+                android:id="@+id/nav_fbPage"
+                android:title="@string/facebook_page"/>
+            <item
+                android:icon="@drawable/facebook"
+                android:id="@+id/nav_fbGroup"
+                android:title="@string/facebook_group"/>
+            <item
+                android:icon="@drawable/ic_public"
+                android:id="@+id/nav_web"
+                android:title="@string/website"/>
+        </menu>
+    </item>
+</menu>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="background">#1b1b1f</color>
+    <color name="bg_trans">#a61b1b1f</color>
+    <color name="error">#ffb4ab</color>
+    <color name="errorContainer">#93000a</color>
+    <color name="inverseOnSurface">#1b1b1f</color>
+    <color name="inversePrimary">#4555b7</color>
+    <color name="inverseSurface">#e4e1e6</color>
+    <color name="onBackground">#e4e1e6</color>
+    <color name="onError">#690005</color>
+    <color name="onErrorContainer">#ffdad6</color>
+    <color name="onPrimary">#0e2288</color>
+    <color name="onPrimaryContainer">#dee0ff</color>
+    <color name="onSecondary">#0e2288</color>
+    <color name="onSecondaryContainer">#dee0ff</color>
+    <color name="onSurface">#e4e1e6</color>
+    <color name="onSurfaceVariant">#c7c5d0</color>
+    <color name="onTertiary">#0e2288</color>
+    <color name="onTertiaryContainer">#dee0ff</color>
+    <color name="outline">#90909a</color>
+    <color name="outlineVariant">#46464f</color>
+    <color name="primary">#bbc3ff</color>
+    <color name="primaryContainer">#2c3c9e</color>
+    <color name="secondary">#bbc3ff</color>
+    <color name="secondaryContainer">#2c3c9e</color>
+    <color name="surface">#1b1b1f</color>
+    <color name="surfaceTint">#bbc3ff</color>
+    <color name="surfaceVariant">#46464f</color>
+    <color name="systemBarColor">@color/surface</color>
+    <color name="tertiary">#bbc3ff</color>
+    <color name="tertiaryContainer">#2c3c9e</color>
+</resources>
