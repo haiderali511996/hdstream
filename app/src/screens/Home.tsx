@@ -3,7 +3,7 @@ import { AdSlot } from '../components/AdSlot'
 import { Preview } from '../components/Preview'
 import { pad } from '../lib/color'
 import { href } from '../lib/router'
-import { groupsOf, useChannels, useStore } from '../lib/store'
+import { countriesOf, groupsOf, useChannels, useStore } from '../lib/store'
 import type { Channel } from '../lib/types'
 
 function Dial({ title, channels }: { title: string; channels: Channel[] }) {
@@ -33,6 +33,7 @@ export function Home() {
   const favs = favorites.map((id) => byId.get(id)).filter((c): c is Channel => !!c)
   const lead = recent[0] ?? channels[0]
   const groups = groupsOf(channels)
+  const countries = countriesOf(channels)
 
   if (!lead) {
     return (
@@ -78,6 +79,20 @@ export function Home() {
           ))}
         </div>
       </section>
+
+      {countries.length > 1 && (
+        <section className="block">
+          <h2 className="block-title">Regions</h2>
+          <div className="bands">
+            {countries.map((c) => (
+              <a key={c.name} className="band" href={href({ name: 'guide', country: c.name })}>
+                <span>{c.name}</span>
+                <span className="band-count">{c.count}</span>
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
 
       <Dial title="Favourites" channels={favs} />
       <Dial title="Recently watched" channels={recent.slice(1)} />

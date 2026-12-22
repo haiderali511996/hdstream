@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 
 export type Route =
   | { name: 'home' }
-  | { name: 'guide'; group?: string }
+  | { name: 'guide'; group?: string; country?: string }
   | { name: 'search'; q: string }
   | { name: 'favorites' }
   | { name: 'sources' }
@@ -13,7 +13,7 @@ export function parse(hash: string): Route {
   const params = new URLSearchParams(query)
   const parts = path.split('/').filter(Boolean)
   switch (parts[0]) {
-    case 'guide': return { name: 'guide', group: params.get('group') ?? undefined }
+    case 'guide': return { name: 'guide', group: params.get('group') ?? undefined, country: params.get('country') ?? undefined }
     case 'search': return { name: 'search', q: params.get('q') ?? '' }
     case 'favorites': return { name: 'favorites' }
     case 'sources': return { name: 'sources' }
@@ -25,7 +25,13 @@ export function parse(hash: string): Route {
 export function href(r: Route): string {
   switch (r.name) {
     case 'home': return '#/'
-    case 'guide': return r.group ? `#/guide?group=${encodeURIComponent(r.group)}` : '#/guide'
+    case 'guide': {
+      const q = new URLSearchParams()
+      if (r.group) q.set('group', r.group)
+      if (r.country) q.set('country', r.country)
+      const qs = q.toString()
+      return qs ? `#/guide?${qs}` : '#/guide'
+    }
     case 'search': return r.q ? `#/search?q=${encodeURIComponent(r.q)}` : '#/search'
     case 'favorites': return '#/favorites'
     case 'sources': return '#/sources'

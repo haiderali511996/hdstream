@@ -6,6 +6,8 @@ import { actions, useChannels, useStore } from '../lib/store'
 import { useHls } from '../lib/useHls'
 
 const IDLE_MS = 3000
+const MUTE_KEY = 'kestrel.muted'
+const canPip = typeof document !== 'undefined' && 'pictureInPictureEnabled' in document && document.pictureInPictureEnabled
 
 export function Watch({ id }: { id: string }) {
   const channels = useChannels()
@@ -19,7 +21,8 @@ export function Watch({ id }: { id: string }) {
 
   const [chrome, setChrome] = useState(true)
   const [dial, setDial] = useState(false)
-  const [muted, setMuted] = useState(false)
+  const [muted, setMuted] = useState(() => localStorage.getItem(MUTE_KEY) === '1')
+  const [pip, setPip] = useState(false)
   const [entry, setEntry] = useState('')
   const idle = useRef<number | undefined>(undefined)
 
@@ -68,7 +71,32 @@ export function Watch({ id }: { id: string }) {
     if (!v) return
     v.muted = !v.muted
     setMuted(v.muted)
+    localStorage.setItem(MUTE_KEY, v.muted ? '1' : '0')
   }, [])
+
+  const togglePip = useCallback(async () => {
+    const v = video.current
+    if (!v || !canPip) return
+    try {
+      if (document.pictureInPictureElement) await document.exitPictureInPicture()
+      else await v.requestPictureInPicture()
+    } catch { /* not allowed for this stream */ }
+  }, [])
+
+  // Apply the saved sound choice before each channel starts, and track PiP.
+  useEffect(() => {
+    const v = video.current
+    if (!v) return
+    v.muted = localStorage.getItem(MUTE_KEY) === '1'
+    const on = () => setPip(true)
+    const off = () => setPip(false)
+    v.addEventListener('enterpictureinpicture', on)
+    v.addEventListener('leavepictureinpicture', off)
+    return () => {
+      v.removeEventListener('enterpictureinpicture', on)
+      v.removeEventListener('leavepictureinpicture', off)
+    }
+  }, [id])
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -81,6 +109,7 @@ export function Watch({ id }: { id: string }) {
         case 'f': case 'F': fullscreen(); break
         case 'm': case 'M': toggleMute(); break
         case 'l': case 'L': setDial((d) => !d); break
+        case 'p': case 'P': togglePip(); break
         case ' ': {
           e.preventDefault()
           const v = video.current
@@ -92,7 +121,7 @@ export function Watch({ id }: { id: string }) {
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [step, fullscreen, toggleMute, wake])
+  }, [step, fullscreen, toggleMute, togglePip, wake])
 
   useEffect(() => {
     const v = video.current
@@ -168,6 +197,9 @@ export function Watch({ id }: { id: string }) {
           )}
           <button onClick={toggleMute} title="Mute (M)">{muted ? 'Sound off' : 'Sound on'}</button>
           <button className={dial ? 'on' : ''} onClick={() => setDial((d) => !d)} title="Channel list (L)">List</button>
+          {canPip && (
+            <button className={pip ? 'on' : ''} onClick={togglePip} title="Picture in picture (P)">Mini player</button>
+          )}
           <button onClick={fullscreen} title="Full screen (F)">Full screen</button>
         </div>
       </footer>

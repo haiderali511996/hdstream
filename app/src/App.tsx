@@ -60,7 +60,7 @@ export function App() {
       </aside>
       <main className="main">
         {route.name === 'home' && <Home />}
-        {route.name === 'guide' && <Guide group={route.group} />}
+        {route.name === 'guide' && <Guide group={route.group} country={route.country} />}
         {route.name === 'search' && <Search q={route.q} />}
         {route.name === 'favorites' && <Favorites />}
         {route.name === 'sources' && <Sources />}

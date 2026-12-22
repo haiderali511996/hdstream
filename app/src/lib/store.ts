@@ -110,3 +110,9 @@ export function groupsOf(channels: Channel[]): { name: string; count: number }[]
   channels.forEach((c) => m.set(c.group, (m.get(c.group) ?? 0) + 1))
   return [...m].map(([name, count]) => ({ name, count })).sort((a, b) => a.name.localeCompare(b.name))
 }
+
+export function countriesOf(channels: Channel[]): { name: string; count: number }[] {
+  const m = new Map<string, number>()
+  channels.forEach((c) => c.country && m.set(c.country, (m.get(c.country) ?? 0) + 1))
+  return [...m].map(([name, count]) => ({ name, count })).sort((a, b) => a.name.localeCompare(b.name))
+}
