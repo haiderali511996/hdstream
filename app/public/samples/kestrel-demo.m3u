@@ -1,0 +1,5 @@
+#EXTM3U
+#EXTINF:-1 tvg-id="sample-bars" tvg-chno="101" tvg-country="Test" group-title="Sample",Sample Bars
+/demo/bars/index.m3u8
+#EXTINF:-1 tvg-id="sample-fractal" tvg-chno="102" tvg-country="Test" group-title="Sample",Sample Fractal
+/demo/fractal/index.m3u8
