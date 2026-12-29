@@ -9,16 +9,15 @@ function attrs(line: string): Record<string, string> {
   return out
 }
 
-/** Title is the text after the last comma that sits outside quotes. */
+/** Title is everything after the first comma outside quotes, so titles may contain commas. */
 function title(line: string): string {
   let inQuote = false
-  let cut = -1
   for (let i = 0; i < line.length; i++) {
     const c = line[i]
     if (c === '"') inQuote = !inQuote
-    else if (c === ',' && !inQuote) cut = i
+    else if (c === ',' && !inQuote) return line.slice(i + 1).trim()
   }
-  return cut >= 0 ? line.slice(cut + 1).trim() : ''
+  return ''
 }
 
 export function slug(s: string): string {
