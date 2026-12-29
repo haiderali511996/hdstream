@@ -40,7 +40,8 @@ The APK is written to `app/build/outputs/apk/debug/app-debug.apk`.
 ./gradlew testDebugUnitTest
 ```
 
-runs the playlist parser tests.
+runs the playlist parser tests and screen tests (the real app driven on the JVM with Robolectric).
+Add `-Proborazzi.record=true` to also save screenshots to `app/build/outputs/roborazzi/`.
 
 For a release build, create a signing key and add a `signingConfigs` block to
 `app/build.gradle.kts`, then run `./gradlew assembleRelease`.

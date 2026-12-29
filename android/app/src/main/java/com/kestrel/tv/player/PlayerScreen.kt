@@ -175,7 +175,7 @@ fun PlayerScreen(startId: String) {
     }
 
     val toggleMute = {
-        ps.setMuted(!ps.muted)
+        ps.changeMuted(!ps.muted)
         repo.setMuted(ps.muted)
     }
 
@@ -287,7 +287,7 @@ fun PlayerScreen(startId: String) {
             ) {
                 Video(ps)
                 Overlays(ps, entry, compact = true, onRetry = ps::retry, onNext = { step(1) })
-                AnimatedVisibility(chrome, enter = fadeIn(), exit = fadeOut()) {
+                Fade(chrome) {
                     Box(Modifier.fillMaxSize()) {
                         OsdButton(Icons.AutoMirrored.Filled.ArrowBack, "Back", Modifier.align(Alignment.TopStart).padding(10.dp)) { nav.popBackStack() }
                         if (ps.state == PlayState.PLAYING) LiveTag(Modifier.align(Alignment.TopEnd).padding(14.dp))
@@ -312,6 +312,12 @@ fun PlayerScreen(startId: String) {
             }) { currentId = it.id }
         }
     }
+}
+
+/** Fade in and out, outside any Row or Column scope. */
+@Composable
+private fun Fade(visible: Boolean, content: @Composable () -> Unit) {
+    AnimatedVisibility(visible, enter = fadeIn(), exit = fadeOut()) { content() }
 }
 
 @OptIn(UnstableApi::class)

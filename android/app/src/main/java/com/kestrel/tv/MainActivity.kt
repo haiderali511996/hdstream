@@ -16,6 +16,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import com.kestrel.tv.ui.KestrelRoot
+import androidx.compose.material3.Surface
+import com.kestrel.tv.ui.theme.K
 import com.kestrel.tv.ui.theme.KestrelTheme
 
 class MainActivity : ComponentActivity() {
@@ -37,7 +39,12 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        setContent { KestrelTheme { KestrelRoot() } }
+        setContent {
+            KestrelTheme {
+                // Sets the default text colour for every screen, the player included.
+                Surface(color = K.Ink, contentColor = K.Paper) { KestrelRoot() }
+            }
+        }
     }
 
     fun enterPip() {

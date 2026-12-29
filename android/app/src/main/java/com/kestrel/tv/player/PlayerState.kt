@@ -103,7 +103,7 @@ class PlayerState(context: Context, muted: Boolean) {
         if (player.isPlaying) player.pause() else player.play()
     }
 
-    fun setMuted(value: Boolean) {
+    fun changeMuted(value: Boolean) {
         muted = value
         player.volume = if (value) 0f else 1f
     }

@@ -42,6 +42,18 @@ android {
         buildConfig = true
     }
     // Demo HLS files are already compressed video; don't try to squeeze them.
+    testOptions {
+        unitTests {
+            isIncludeAndroidResources = true
+            all {
+                // Screenshot tests write PNGs only when asked: ./gradlew testDebugUnitTest -Proborazzi.record=true
+                it.systemProperty("roborazzi.test.record", project.findProperty("roborazzi.record") ?: "false")
+                it.systemProperty("robolectric.graphicsMode", "NATIVE")
+                // Optional: fetch Robolectric's Android jars from another Maven repository.
+                project.findProperty("robolectric.repoUrl")?.let { url -> it.systemProperty("robolectric.dependency.repo.url", url) }
+            }
+        }
+    }
     androidResources {
         noCompress += listOf("ts", "m3u8")
     }
@@ -66,4 +78,10 @@ dependencies {
     implementation(libs.coil.compose)
     debugImplementation(libs.compose.ui.tooling)
     testImplementation(libs.junit)
+    testImplementation(libs.robolectric)
+    testImplementation(libs.roborazzi)
+    testImplementation(libs.roborazzi.compose)
+    testImplementation(platform(libs.compose.bom))
+    testImplementation(libs.compose.ui.test.junit4)
+    debugImplementation(libs.compose.ui.test.manifest)
 }
